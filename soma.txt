@@ -1,0 +1,13 @@
+I1: Z1 <- Z1 + 1
+I2: IF X1 != 0 GOTO I4
+I3: IF Z1 != 0 GOTO I8
+I4: X1 <- X1 - 1
+I5: Y <- Y + 1
+I6: IF X1 != 0 GOTO I4
+I7: IF Z1 != 0 GOTO I8
+I8: IF X2 != 0 GOTO I10
+I9: IF Z1 != 0 GOTO I13
+I10: X2 <- X2 - 1
+I11: Y <- Y + 1
+I12: IF X2 != 0 GOTO I10
+I13:

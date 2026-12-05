@@ -1,0 +1,22 @@
+I1: Z1 <- Z1 + 1
+I2: IF X1 != 0 GOTO I4
+I3: IF Z1 != 0 GOTO I22
+I4: X1 <- X1 - 1
+I5: IF X2 != 0 GOTO I7
+I6: IF Z1 != 0 GOTO I16
+I7: X2 <- X2 - 1
+I8: Z2 <- Z2 + 1
+I9: Z3 <- Z3 + 1
+I10: IF X2 != 0 GOTO I7
+I11: IF Z3 != 0 GOTO I13
+I12: IF Z1 != 0 GOTO I16
+I13: Z3 <- Z3 - 1
+I14: X2 <- X2 + 1
+I15: IF Z3 != 0 GOTO I13
+I16: IF Z2 != 0 GOTO I18
+I17: IF Z1 != 0 GOTO I2
+I18: Z2 <- Z2 - 1
+I19: Y <- Y + 1
+I20: IF Z2 != 0 GOTO I18
+I21: IF Z1 != 0 GOTO I2
+I22:
