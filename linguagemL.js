@@ -35,3 +35,33 @@ try {
 }
 
 const lines = source.split(/\r?\n/);
+
+
+const instructions = []; // armazena as instruções válidas que serão executadas
+const labels = new Map(); // armazena os rótulos e a posição de cada instrução correspondente
+const variables = new Map(); // armazena os valores das variáveis, que são X1, Y, Z1, Z2 e etc
+
+inputValues.forEach((value, index) => {
+    variables.set(`X${index + 1}`, value);
+});
+
+variables.set("Y", 0);
+
+
+// essa função serve pra consultar e moddificar variáveis
+function getVariable(name) {
+    if (!/^(X\d+|Z\d+|Y)$/.test(name)) {
+        throw new Error(`Variável inválida: ${name}`);
+    }
+
+    if (!variables.has(name)) {
+        variables.set(name, 0);
+    }
+
+    return variables.get(name);
+}
+
+function setVariable(name, value) {
+    getVariable(name);
+    variables.set(name, value);
+}
