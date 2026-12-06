@@ -157,78 +157,14 @@ try {
 }
 
 
-// a partir daqui as instruções são finalmente executadas
-try {
-    let pc = 0; // aponta sempre pre primeira instrução
 
-    while (pc < instructions.length) {
-        const instruction = instructions[pc];
-        let nextPc = pc + 1;
-
-        // incremento
-        if (instruction.type === "inc") {
-            const value = getVariable(instruction.variable) + 1;
-            setVariable(instruction.variable, value);
-        } else if (instruction.type === "dec") { // decremento
-            const value = Math.max(0, getVariable(instruction.variable) - 1); // essa parte é importante pq garante que o resuktado vai ser positivo
-            setVariable(instruction.variable, value);
-        } else if (instruction.type === "if") {
-            const value = getVariable(instruction.variable);
-            const condition = value !== 0;
-
-            if (condition) {
-                nextPc = labels.get(instruction.target);
-            }
-        }
-
-        pc = nextPc;
-    }
-} catch (error) {
-    console.error(`Erro: ${error.message}`);
-    process.exit(1);
-}
-
-
-// a partir daqui as instruções são finalmente executadas
-try {
-    let pc = 0; // aponta sempre pre primeira instrução
-
-    while (pc < instructions.length) {
-        const instruction = instructions[pc];
-        let nextPc = pc + 1;
-
-        // incremento
-        if (instruction.type === "inc") {
-            const value = getVariable(instruction.variable) + 1;
-            setVariable(instruction.variable, value);
-        } else if (instruction.type === "dec") { // decremento
-            const value = Math.max(0, getVariable(instruction.variable) - 1); // essa parte é importante pq garante que o resuktado vai ser positivo
-            setVariable(instruction.variable, value);
-        } else if (instruction.type === "if") {
-            const value = getVariable(instruction.variable);
-            const condition = value !== 0;
-
-            if (condition) {
-                nextPc = labels.get(instruction.target);
-            }
-        }
-
-        pc = nextPc;
-    }
-} catch (error) {
-    console.error(`Erro: ${error.message}`);
-    process.exit(1);
-}
-
-
-// a partir daqui as instruções são finalmente executadas
+ // a partir daqui as instruções são finalmente executadas
 try {
     let pc = 0; // aponta sempre pre primeira instrução
     let step = 0; // conta os comandos que já foram executados
 
     while (pc < instructions.length) {
         const instruction = instructions[pc];
-        const currentPosition = pc;
         let nextPc = pc + 1;
         let description = "";
 
@@ -269,7 +205,6 @@ try {
 
         pc = nextPc;
     }
-    // pequeno teste de erros
 } catch (error) {
     console.error(`Erro: ${error.message}`);
     process.exit(1);
@@ -281,4 +216,5 @@ console.log("Valores finais:");
 for (const [name, value] of [...variables.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     console.log(`${name} = ${value}`);
 }
+
 
