@@ -10,7 +10,7 @@ const verbose = args.includes("-v"); // verifica se o usuário solicitou o modo 
 const positional = args.filter(arg => arg !== "-v"); // cria uma lista sem o argumento -v, deixando o nome do programa e as entradas
 const programFile = positional.shift();
 
- // aqui as entradas são validadas, verifica se o usuário informou um arquivo, verifica entradas válidas, exibe erro
+// aqui as entradas são validadas, verifica se o usuário informou um arquivo, verifica entradas válidas, exibe erro
 if (!programFile || !programFile.toLowerCase().endsWith(".txt")) {
     console.error("Uso: node linguagemL.js [-v] programa.txt [entradas...]");
     process.exit(1);
@@ -66,7 +66,7 @@ function setVariable(name, value) {
 }
 
 
- // aqui fica o parser, que vai interpretar os rótulos e as instruções
+// aqui fica o parser, que vai interpretar os rótulos e as instruções
 function parseInstruction(line, lineNumber) {
     let text = line.trim(); // recebe o texto de uma linha e seu número no arquivo
     let label = null;
@@ -124,7 +124,7 @@ function parseInstruction(line, lineNumber) {
 }
 
 
- // essa parte prepara os rótulos
+// essa parte prepara os rótulos
 try {
     lines.forEach((line, index) => {
         const instruction = parseInstruction(line, index + 1);
@@ -157,7 +157,7 @@ try {
 }
 
 
- // a partir daqui as instruções são finalmente executadas
+// a partir daqui as instruções são finalmente executadas
 try {
     let pc = 0; // aponta sempre pre primeira instrução
 
@@ -187,3 +187,98 @@ try {
     console.error(`Erro: ${error.message}`);
     process.exit(1);
 }
+
+
+// a partir daqui as instruções são finalmente executadas
+try {
+    let pc = 0; // aponta sempre pre primeira instrução
+
+    while (pc < instructions.length) {
+        const instruction = instructions[pc];
+        let nextPc = pc + 1;
+
+        // incremento
+        if (instruction.type === "inc") {
+            const value = getVariable(instruction.variable) + 1;
+            setVariable(instruction.variable, value);
+        } else if (instruction.type === "dec") { // decremento
+            const value = Math.max(0, getVariable(instruction.variable) - 1); // essa parte é importante pq garante que o resuktado vai ser positivo
+            setVariable(instruction.variable, value);
+        } else if (instruction.type === "if") {
+            const value = getVariable(instruction.variable);
+            const condition = value !== 0;
+
+            if (condition) {
+                nextPc = labels.get(instruction.target);
+            }
+        }
+
+        pc = nextPc;
+    }
+} catch (error) {
+    console.error(`Erro: ${error.message}`);
+    process.exit(1);
+}
+
+
+// a partir daqui as instruções são finalmente executadas
+try {
+    let pc = 0; // aponta sempre pre primeira instrução
+    let step = 0; // conta os comandos que já foram executados
+
+    while (pc < instructions.length) {
+        const instruction = instructions[pc];
+        const currentPosition = pc;
+        let nextPc = pc + 1;
+        let description = "";
+
+        // incremento
+        if (instruction.type === "inc") {
+            const value = getVariable(instruction.variable) + 1;
+            setVariable(instruction.variable, value);
+            description = `${instruction.variable} <- ${instruction.variable} + 1`;
+        } else if (instruction.type === "dec") { // decremento
+            const value = Math.max(0, getVariable(instruction.variable) - 1); // essa parte é importante pq garante que o resuktado vai ser positivo
+            setVariable(instruction.variable, value);
+            description = `${instruction.variable} <- ${instruction.variable} - 1`;
+        } else if (instruction.type === "if") {
+            const value = getVariable(instruction.variable);
+            const condition = value !== 0;
+            description = `IF ${instruction.variable} != 0 GOTO ${instruction.target}`;
+
+            if (condition) {
+                nextPc = labels.get(instruction.target);
+                description += " (verdadeiro)";
+            } else {
+                description += " (falso)";
+            }
+        }
+
+        // mostrando os estados das variáveis a cada passo
+        step++;
+
+        if (verbose) {
+            const state = Object.fromEntries(
+                [...variables.entries()].sort(([a], [b]) => a.localeCompare(b))
+            );
+
+            console.log(`Passo ${step} | Linha ${instruction.lineNumber} | ${description}`);
+            console.log(state);
+            console.log("--------------------");
+        }
+
+        pc = nextPc;
+    }
+    // pequeno teste de erros
+} catch (error) {
+    console.error(`Erro: ${error.message}`);
+    process.exit(1);
+}
+
+// programa encerrando
+console.log("Execução finalizada.");
+console.log("Valores finais:");
+for (const [name, value] of [...variables.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    console.log(`${name} = ${value}`);
+}
+
